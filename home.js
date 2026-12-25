@@ -2,7 +2,7 @@
 // Nothing here talks to a server or keeps anything about the visitor.
 (() => {
   'use strict';
-  const songs = [{"id": "slow-light", "title": "Slow Light", "artist": "Harbor Lane", "album": "Every Color We Were", "len": 228, "lines": ["Leave the window open, let the evening in", "Every color that we were is under my skin", "Slow light, slow light, stay a little while", "There’s a whole horizon hiding in your smile"]}, {"id": "glasshouse", "title": "Glasshouse", "artist": "Fern & Fable", "album": "Weather Indoors", "len": 201, "lines": ["We grew wild in a glasshouse, roots in the rain", "Learned to read the weather through a window pane", "Oh, let it grow, let it grow over me", "Green on green as far as I can see"]}, {"id": "last-train", "title": "Last Train Blue", "artist": "Night Desk", "album": "Platform Nine Hours", "len": 254, "lines": ["Last train out and the city turns blue", "All the lights in a line running after you", "Count the stations, count the stars", "I know every song from the passing cars"]}, {"id": "paper-moons", "title": "Paper Moons", "artist": "Kumo Station", "album": "Kami no Tsuki", "len": 187, "lines": ["紙の月を窓に貼って", "夜が明けるまで歌っていよう", "本物じゃなくてもいいんだ", "君がいれば明るいから"]}], looks = {"Cover": {"photo": "lake", "clock": "thin", "place": "left", "font": "own", "shape": "soft", "tint": "own", "light": "prism", "names": "on"}, "Ink": {"photo": "ink", "clock": "thin", "place": "left", "font": "mono", "shape": "round", "tint": "glass", "light": "white", "names": "off"}, "Dusk": {"photo": "dusk", "clock": "thin", "place": "center", "font": "serif", "shape": "soft", "tint": "photo", "light": "sunset", "names": "on"}, "Garden": {"photo": "tulip", "clock": "bold", "place": "left", "font": "round", "shape": "flower", "tint": "own", "light": "candy", "names": "on"}, "Aurora": {"photo": "none", "clock": "stack", "place": "left", "font": "airy", "shape": "square", "tint": "own", "light": "aurora", "names": "on"}, "Paper": {"photo": "poppy", "clock": "thin", "place": "left", "font": "own", "shape": "soft", "tint": "own", "light": "prism", "names": "on"}};
+  const songs = [{"id": "slow-light", "title": "Slow Light", "artist": "Harbor Lane", "album": "Every Color We Were", "len": 228, "lines": ["Leave the window open, let the evening in", "Every color that we were is under my skin", "Slow light, slow light, stay a little while", "There’s a whole horizon hiding in your smile"]}, {"id": "glasshouse", "title": "Glasshouse", "artist": "Fern & Fable", "album": "Weather Indoors", "len": 201, "lines": ["We grew wild in a glasshouse, roots in the rain", "Learned to read the weather through a window pane", "Oh, let it grow, let it grow over me", "Green on green as far as I can see"]}, {"id": "last-train", "title": "Last Train Blue", "artist": "Night Desk", "album": "Platform Nine Hours", "len": 254, "lines": ["Last train out and the city turns blue", "All the lights in a line running after you", "Count the stations, count the stars", "I know every song from the passing cars"]}, {"id": "paper-moons", "title": "Paper Moons", "artist": "Kumo Station", "album": "Kami no Tsuki", "len": 187, "lines": ["紙の月を窓に貼って", "夜が明けるまで歌っていよう", "本物じゃなくてもいいんだ", "君がいれば明るいから"]}], looks = {"Prism": {"photo": "prism", "clock": "thin", "place": "left", "font": "own", "shape": "soft", "tint": "own", "light": "prism", "names": "on"}, "Paper": {"photo": "paper", "clock": "thin", "place": "left", "font": "serif", "shape": "round", "tint": "photo", "light": "prism", "names": "on"}, "Ink": {"photo": "edge", "clock": "wide", "place": "left", "font": "own", "shape": "soft", "tint": "dark", "light": "prism", "names": "on"}, "Glass": {"photo": "glass", "clock": "thin", "place": "left", "font": "own", "shape": "soft", "tint": "own", "light": "prism", "names": "on"}, "Dusk": {"photo": "sunset", "clock": "thin", "place": "center", "font": "serif", "shape": "soft", "tint": "photo", "light": "prism", "names": "on"}, "Night": {"photo": "night", "clock": "tall", "place": "left", "font": "own", "shape": "round", "tint": "own", "light": "prism", "names": "on"}, "Garden": {"photo": "garden", "clock": "bold", "place": "left", "font": "round", "shape": "flower", "tint": "own", "light": "candy", "names": "on"}, "Aurora": {"photo": "aurora", "clock": "stack", "place": "left", "font": "airy", "shape": "square", "tint": "own", "light": "aurora", "names": "on"}};
   const root = document.documentElement, $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
   const base = new URL('.', document.currentScript.src).href;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,7 +43,7 @@
       songs.forEach((_, i) => root.classList.toggle(`s${i}`, i === song));
       $$('[data-song]', part).forEach((b, i) => b.setAttribute('aria-pressed', i === song));
       $('[data-do=like]', part)?.setAttribute('aria-pressed', false);
-      if (home.dataset.tune) home.dataset.tune = song;
+      for (const h of [home].flat()) if (h.dataset.tune) h.dataset.tune = song;
       const mine = ++loaded;
       for (const c of covers) {
         const img = new Image();
@@ -119,13 +119,15 @@
 
   // The day: one line from midnight to midnight.
   const slider = $('#day'), hero = $('.main', today), sky = $('.sky', today), icons = $('#icons').content;
-  const events = [[540, 'Stand-up'], [690, 'Dentist'], [810, 'Call with Maya'], [1110, 'Dinner at Sam’s']];
+  const events = [[690, 'Dentist', 'Mill Street'], [780, 'Lunch with Sam', 'Corner Bakery'], [960, 'Gym', 'River Street']];
+  const day = ['Mail', 'Photos', 'Calendar', 'Maps', 'Fun', 'Prism Music', 'Weather', 'Settings'];
   const moments = [
-    { from: 360, id: 'lake', at: 468, apps: ['Weather', 'Calendar', 'Mail', 'Maps', 'Notes', 'Prism Music', 'Books', 'Fitness'] },
-    { from: 540, id: 'poppy', at: 620, apps: ['Mail', 'Calendar', 'Files', 'Notes', 'Contacts', 'Web', 'Bank', 'Clock'] },
-    { from: 1020, id: 'dunes', at: 1065, apps: ['Prism Music', 'Photos', 'Games', 'Books', 'Bike', 'Draw', 'Maps', 'Ideas'] },
-    { from: 1350, id: 'ink', at: 30, apps: ['Clock', 'Books', 'Prism Music', 'Recorder'] },
+    { from: 360, id: 'prism', apps: day },
+    { from: 795, id: 'glass', apps: ['Mail', 'Calendar', 'Files', 'Notes', 'Contacts', 'Bank', 'Clock', 'Calculator'] },
+    { from: 1140, id: 'sunset', apps: ['Prism Music', 'Photos', 'Cinema', 'Books', 'Recipes', 'Games', 'Tickets', 'Paint'] },
+    { from: 1350, id: 'night', apps: ['Clock', 'Books', 'Prism Music', 'Settings'] },
   ];
+  const ANA = [1040, 1076];
   let moment = moments[0];
   const say = m => { const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}`; };
   const wait = m => {
@@ -143,19 +145,25 @@
     });
   }
   function time(m) {
-    const next = events.find(e => e[0] >= m), put = (k, v) => { for (const e of $$(`[data-h=${k}]`, hero)) e.textContent = v; };
+    const put = (k, v) => { for (const e of $$(`[data-h=${k}]`, hero)) if (e.textContent !== v) e.textContent = v; };
+    // As in the app: an event takes over Home from 15 minutes before until 10 minutes after its start
+    const near = events.find(e => m >= e[0] - 15 && m <= e[0] + 10), next = near || events.find(e => e[0] >= m), ana = m >= ANA[0] && m < ANA[1];
+    const state = ana ? 'ana' : near ? 'event' : 'day';
     put('clock', say(m));
     put('hh', String(Math.floor(m / 60) % 12 || 12).padStart(2, '0'));
     put('mm', String(m % 60).padStart(2, '0'));
-    put('event', next ? next[1] : 'Nothing more today');
-    put('in', next ? `${say(next[0])}, ${wait(next[0] - m)}` : 'Sleep well');
+    put('event', near ? near[1] : next ? `${next[1]}, ${say(next[0])}` : 'Nothing more today');
+    put('in', next ? `${m > next[0] ? `started ${m - next[0]} minute${m - next[0] > 1 ? 's' : ''} ago` : wait(next[0] - m)}, ${next[2]}` : 'Next alarm, 6:45');
+    if (today.dataset.now !== state) today.dataset.now = hero.dataset.now = state;
     set(today, '--d', `${(m / 1440 * 100).toFixed(2)}%`);
-    slider.setAttribute('aria-valuetext', `${say(m)} ${m < 720 ? 'AM' : 'PM'}. ${next ? `Next: ${next[1]}, ${say(next[0])}` : 'Nothing more today'}`);
+    slider.setAttribute('aria-valuetext', `${say(m)} ${m < 720 ? 'AM' : 'PM'}. ${ana ? 'Ana writes: Dinner at 7 tonight?' : next ? `Next: ${next[1]}, ${say(next[0])}` : 'Nothing more today'}`);
+    set(hero, '--d', `${(m / 1440 * 100).toFixed(2)}%`);
+    const at = ana ? 2 : near && near[0] === 780 ? 1 : m < 360 || m >= 1350 ? 3 : m < 765 ? 0 : -1;
+    $$('.moments button').forEach((b, i) => b.setAttribute('aria-pressed', i === at));
     const now = part(m);
     if (now === moment) return;
     moment = now;
-    today.dataset.photo = now.id;
-    $$('.moments button').forEach((b, i) => b.setAttribute('aria-pressed', moments[i] === now));
+    today.dataset.photo = $('.song-p', today).dataset.photo = now.id;
     photo($('.pics', hero), now.id, `${base}img/p-${now.id}.webp`);
     photo($('.pics', $('.song-p', today)), now.id, `${base}img/p-${now.id}.webp`);
     photo(sky, now.id, `${base}img/w-${now.id}-${innerWidth * devicePixelRatio > 1000 ? 1800 : 900}.webp`);
@@ -184,8 +192,8 @@
   const top = $('.top'), under = new Map();
   let barWatch;
   const tone = () => {
-    const e = [$('#yours'), $('#music'), today].find(x => under.get(x)), photo = e && (e.dataset.photo || today.dataset.photo), song = e?.dataset.tune;
-    for (const [k, v] of [['photo', photo], ['tune', song]]) if (v) top.dataset[k] = v; else delete top.dataset[k];
+    const e = [$('#yours'), $('#music'), today].find(x => under.get(x)), photo = e && (e.dataset.photo || today.dataset.photo), song = e?.dataset.tune, who = e && e !== $('#yours') && !song && today.dataset.now === 'ana' ? 'ana' : '';
+    for (const [k, v] of [['photo', photo], ['tune', song], ['now', who]]) if (v) top.dataset[k] = v; else delete top.dataset[k];
   };
   const watchBar = () => {
     barWatch?.disconnect();
@@ -195,13 +203,13 @@
   };
   watchBar();
   addEventListener('resize', watchBar);
-  new MutationObserver(tone).observe($('main'), { subtree: true, attributeFilter: ['data-photo', 'data-tune'] });
+  new MutationObserver(tone).observe($('main'), { subtree: true, attributeFilter: ['data-photo', 'data-tune', 'data-now'] });
 
-  const go = $('#tune-go'), music = $('#music');
+  const go = $('#tune-go'), music = $('#music'), its = $('.song-p', music);
   const tune = player(music, {
-    home: music,
+    home: [music, its],
     onPlay(on, song) {
-      if (on) music.dataset.tune = song; else delete music.dataset.tune;
+      for (const e of [music, its]) if (on) e.dataset.tune = song; else delete e.dataset.tune;
       go.setAttribute('aria-pressed', on);
       $('span', go).textContent = on ? 'Stop the music' : 'Play a song';
       $('use', go).setAttribute('href', on ? '#i-pause' : '#i-play');
@@ -226,11 +234,10 @@
     const any = a => a[Math.floor(Math.random() * a.length)];
     const others = Object.keys(looks).filter(l => l !== $('input[name=look]:checked', yours).value), look = any(others);
     $(`input[name=look][value="${look}"]`, yours).checked = true;
-    pick('photo', looks[look].photo);
-    pick('names', any(['on', 'on', 'off']));
+    pick('photo', any($$('input[name=photo]', yours)).value);
+    pick('names', any(['on', 'on', 'on', 'off']));
     pick('place', any(['left', 'left', 'center']));
     for (const k of ['clock', 'shape', 'tint', 'light', 'font']) pick(k, any($$(`input[name="${k}"]`, yours)).value);
-    if ((looks[look].photo === 'poppy' || looks[look].photo === 'tulip') && yours.dataset.light === 'white') pick('light', 'prism');
   });
 
   // All apps: by name or by color, and a search that really finds.
@@ -239,7 +246,7 @@
     if (b.getAttribute('aria-pressed') === 'true') return;
     $$('[data-sort]').forEach(o => o.setAttribute('aria-pressed', o === b));
     const was = new Map(list.map(c => [c, c.getBoundingClientRect()]));
-    const by = b.dataset.sort === 'color' ? (x, y) => x.dataset.c - y.dataset.c : (x, y) => x.dataset.n.localeCompare(y.dataset.n);
+    const by = b.dataset.sort === 'color' ? (x, y) => x.dataset.c - y.dataset.c : b.dataset.sort === 'use' ? (x, y) => x.dataset.u - y.dataset.u : (x, y) => x.dataset.n.localeCompare(y.dataset.n);
     all.append(...[...list].sort(by));
     if (calm.matches) return;
     [...all.children].forEach((c, i) => {
@@ -248,7 +255,7 @@
     });
   }));
 
-  const people = ['Maya', 'Sam', 'Mark'], settings = [['Wi-Fi', 'wifi internet wlan'], ['Bluetooth', 'bluetooth headphones'], ['Battery', 'battery power'], ['Display', 'display brightness screen'], ['Sound', 'sound volume ring'], ['Do Not Disturb', 'do not disturb quiet silent']];
+  const people = ['Ana', 'Maya', 'Sam'], settings = [['Wi-Fi', 'wifi internet wlan'], ['Bluetooth', 'bluetooth headphones'], ['Battery', 'battery power'], ['Display', 'display brightness screen'], ['Sound', 'sound volume ring'], ['Do Not Disturb', 'do not disturb quiet silent']];
   function sum(text) {
     let q = text.toLowerCase().replace(/[×x]/g, '*').replace(/÷/g, '/').replace(/(\d+(?:\.\d+)?)\s*% of\s*/g, '($1/100)*').replace(/\s/g, '');
     if (!/^[\d.+\-*/()]+$/.test(q) || !/\d[+\-*/)]+\(*\d/.test(q)) return null;
@@ -281,8 +288,10 @@
     if (!q) { found.replaceChildren(); pad.style.minHeight = ''; return; }
     const total = sum(q);
     if (total !== null) row(icons.querySelector('.ic-calculator').cloneNode(true), total, seek.value.trim());
-    for (const c of list) if (starts(c.dataset.n, q)) row(c.firstElementChild.cloneNode(true), c.dataset.n, 'App');
-    for (const n of people) if (starts(n, q)) row(el('span', 'face', n[0]), n, 'Call or write');
+    const min = /^(\d{1,3}) ?min/.exec(q);
+    if (min && +min[1]) row(icons.querySelector('.ic-clock').cloneNode(true), `Timer, ${+min[1]} minutes`, 'Starts in your clock app');
+    for (const c of list) if (starts(c.dataset.n, q) || (q.length > 1 && c.dataset.n.split(' ').map(w => w[0]).join('').toLowerCase() === q)) row(c.firstElementChild.cloneNode(true), c.dataset.n, 'App');
+    for (const n of people) if (starts(n, q)) row(el('span', 'face', n[0]), n, 'Message or call');
     for (const [n, words] of settings) if (words.split(' ').some(w => w.startsWith(q)) || starts(n, q)) row(el('span', 'face', glyph('gear-six')), n, 'Phone settings');
     for (const s of songs) if (starts(s.title, q) || starts(s.artist, q)) {
       const img = new Image(160, 160);
