@@ -204,7 +204,7 @@ h3 { font-size: 1.3rem; font-weight: 620; font-stretch: 108%; letter-spacing: -.
 .head p, .tell > p, .tiles p, .four p { color: var(--dim); text-wrap: pretty; }
 .toggles { display: flex; gap: .6rem; margin-top: 1.1rem; }
 .toggles button { padding: .5rem 1.1rem; border-radius: 99px; box-shadow: inset 0 0 0 1px #ffffff40; color: var(--fg); font-size: .9375rem; font-weight: 520; transition: background .2s; }
-.toggles button:hover { background: #ffffff14; }
+@media (hover: hover) { .toggles button:not([aria-pressed=true]):hover { background: #ffffff14; } }
 .toggles [aria-pressed=true] { background: var(--a); color: #0a0a10; box-shadow: none; }
 .giant { display: grid; margin-top: clamp(3rem, 6vw, 5.5rem); font-size: clamp(1.85rem, 3.95vw, 3.95rem); font-weight: 640; font-stretch: 104%; letter-spacing: -.03em; line-height: 1.12; }
 .song { grid-area: 1 / 1; display: grid; gap: .52em; align-content: start; opacity: 0; visibility: hidden; transition: opacity .7s, visibility .7s; }
@@ -213,7 +213,7 @@ h3 { font-size: 1.3rem; font-weight: 620; font-stretch: 108%; letter-spacing: -.
 .song p.now, html:not(.js) .song p:nth-child(2) { opacity: 1; }
 .song p.now .ws span { color: transparent; background: linear-gradient(90deg, #fff calc(var(--f, 0) * 120% - 20%), #ffffff57 calc(var(--f, 0) * 120%)); -webkit-background-clip: text; background-clip: text; padding-bottom: .12em; margin-bottom: -.12em; }
 .song [lang=ja] { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif; font-weight: 700; letter-spacing: -.02em; }
-.song .say, .song .mean { display: block; font-size: .36em; line-height: 1.35; letter-spacing: -.005em; font-weight: 500; opacity: 0; max-height: 0; transition: opacity .4s, max-height .4s; }
+.song .say, .song .mean { display: block; font-size: max(.36em, .9375rem); line-height: 1.35; letter-spacing: -.005em; font-weight: 500; opacity: 0; max-height: 0; transition: opacity .4s, max-height .4s; }
 .song .say { color: var(--a); }
 .opt-say .song .say, .opt-mean .song .mean { opacity: 1; max-height: 3em; margin-top: .35em; }
 

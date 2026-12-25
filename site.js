@@ -51,6 +51,8 @@
   if (!$('#mini')) return;
   const phone = $('.hero .phone');
   const LINE = 4.4, SING = 3.5;
+  const foreign = songs.length - 1; // the one song in another language
+  let under = '';
   let song = 0, t = 42, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0, shown = '', tick = 0, loop = 0;
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const put = (k, v) => { for (const e of $$(`[data-b="${k}"]`)) if (e.textContent !== v) e.textContent = v; };
@@ -99,6 +101,7 @@
         setTimeout(() => { while (c.lastElementChild !== img || c.children.length > 1) { if (c.lastElementChild !== img) return; c.firstElementChild.remove(); } }, 950);
       });
     }
+    option(under);
     like(false);
     slow();
     words();
@@ -117,9 +120,14 @@
     b.setAttribute('aria-pressed', on);
   }
 
-  function option(k, on) {
-    root.classList.toggle(`opt-${k}`, on);
-    $(`[data-opt=${k}]`).setAttribute('aria-pressed', on);
+  // Under the lyrics: how it's said or what it means, whichever was tapped last.
+  function option(k) {
+    under = k;
+    for (const b of $$('[data-opt]')) {
+      const on = song === foreign && b.dataset.opt === k;
+      root.classList.toggle(`opt-${b.dataset.opt}`, on);
+      b.setAttribute('aria-pressed', on);
+    }
   }
 
   document.addEventListener('click', e => {
@@ -128,10 +136,9 @@
     const act = b.dataset.do;
     if (b.dataset.song) { choose(+b.dataset.song); if (!playing) play(true); }
     else if (b.dataset.opt) {
-      // Only the last song is in another language, so the switches bring it on.
-      const k = b.dataset.opt, foreign = songs.length - 1;
-      if (song === foreign) option(k, !root.classList.contains(`opt-${k}`));
-      else { choose(foreign); option(k, true); if (!playing) play(true); }
+      // A tap always shows what the button says, and brings the song on if another one plays. A second tap changes nothing.
+      if (song !== foreign) { choose(foreign); if (!playing) play(true); }
+      option(b.dataset.opt);
     }
     else if (act === 'toggle') play(!playing);
     else if (act === 'next') choose(song + 1);
