@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://prismapps.app/</loc></url>
   <url><loc>https://prismapps.app/music/</loc></url>
+  <url><loc>https://prismapps.app/music/next/</loc></url>
   <url><loc>https://prismapps.app/music/install/</loc></url>
   <url><loc>https://prismapps.app/music/compare/</loc></url>
   <url><loc>https://prismapps.app/home/</loc></url>

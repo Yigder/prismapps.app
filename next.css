@@ -1,0 +1,66 @@
+/* prismapps.app/music/next/. Ground, letters and light are the site's own. */
+.nx{--c0:#ff4d61;--c1:#ff9f43;--c2:#ffd84d;--c3:#3ddc97;--c4:#38b6ff;--c5:#6f9bff;--c6:#9d83ff;--ground:#3a1228;
+position:relative;isolation:isolate;overflow:hidden;color:#f5f5fa;font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;background:#1e0817;letter-spacing:normal;--side:max(1.25rem,(100% - 84rem)/2);padding:28px var(--side) 56px;container-type:inline-size}
+.nx *,.nx ::before,.nx ::after{box-sizing:border-box;min-width:0}
+.nx h1,.nx h2,.nx p,.nx ul{margin:0;padding:0;font:inherit;letter-spacing:inherit;text-wrap:wrap;max-width:none}
+.nx ul{list-style:none}
+.nx button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nx button:focus-visible,.nx a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.nx::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(58rem 44rem at 32% 24rem,#8a2842 0,#541a36 44%,#1e081700 100%)}
+
+.nx-pick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -1.25rem;padding:4px 1.25rem}
+.nx-pick button,.nx-pick span{flex:none;min-height:48px;padding:6px 18px;border-radius:99px;display:flex;align-items:center;gap:9px;font-weight:640;font-variant-numeric:tabular-nums;transition:background .35s,color .35s}
+.nx-pick small{font-size:14px;font-weight:460;opacity:.82}
+.nx .nx-pick button{background:#ffffff14}
+.nx .nx-pick button[aria-pressed=true]{background:#f3f4f8;color:#14060f}
+.nx-pick span{color:#ffffffb8;box-shadow:inset 0 0 0 1px #ffffff2e}
+@media(hover:hover){.nx .nx-pick button:not([aria-pressed=true]):hover{background:#ffffff26}}
+
+.nx-rel{display:grid;gap:8px 48px;margin-top:22px}
+.nx-js .nx-rel[hidden]{display:none}
+.nx .nx-h1{font-size:clamp(84px,27cqi,168px);font-weight:680;font-stretch:112%;letter-spacing:-.035em;line-height:.92;margin-left:-.014em}
+.nx .nx-name{font-size:clamp(28px,7cqi,42px);font-weight:640;letter-spacing:-.028em;line-height:1.1;margin-top:10px;text-wrap:balance}
+.nx .nx-when{color:#fffd;margin-top:8px}
+.nx-art{width:min(100%,560px);margin:14px auto 6px;touch-action:manipulation}
+.nx-art svg{display:block;width:100%;overflow:visible}
+.nx-ring{transition:opacity .45s}
+.nx-ring path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nx-ring .nx-track{stroke:#ffffff2b;stroke-width:2}
+.nx-ring .nx-seg{stroke:var(--c);stroke-width:6.4;transition:stroke-width .4s cubic-bezier(.2,.9,.3,1.3)}
+.nx-ring .nx-near{stroke:color-mix(in oklab,var(--c) 44%,var(--ground))}
+.nx-ring .nx-todo{stroke:#ffffff00}
+.nx-ring .nx-todo.hot{stroke:color-mix(in oklab,var(--c) 30%,var(--ground))}
+.nx-ring .nx-hot{stroke-width:9.6}
+.nx-ring .nx-hit{stroke:transparent;stroke-width:12.4;pointer-events:stroke;cursor:pointer}
+.nx-r0{--c:var(--c0)}.nx-r1{--c:var(--c1)}.nx-r2{--c:var(--c2)}.nx-r3{--c:var(--c3)}.nx-r4{--c:var(--c4)}.nx-r5{--c:var(--c5)}.nx-r6{--c:var(--c6)}
+.nx-some .nx-ring:not(.nx-on){opacity:.24}
+
+.nx-parts{border-top:1px solid #ffffff26}
+.nx-parts>li{border-bottom:1px solid #ffffff26}
+.nx .nx-parts button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;font-size:19px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
+.nx-parts .nx-st{margin-left:auto;flex:none;font-size:15px;font-weight:460;letter-spacing:0;color:#ffffffd6;white-space:nowrap}
+.nx-sign{width:20px;height:20px;flex:none;fill:none;stroke:var(--c);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.nx-sign .nx-full{fill:var(--c);stroke:none}
+.nx-parts .nx-arrow{width:9px;height:9px;flex:none;border:solid #ffffffb0;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .45s cubic-bezier(.2,.8,.2,1);margin:0 3px}
+.nx-parts [aria-expanded=true] .nx-arrow{transform:translateY(2px) rotate(225deg)}
+.nx-js .nx-fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),visibility .5s}
+.nx-js .nx-open .nx-fold{grid-template-rows:1fr;visibility:visible}
+.nx-fold>ul{overflow:hidden}
+.nx-fold li{display:flex;gap:14px;padding:7px 0;line-height:1.4;color:#fffffff0;text-wrap:pretty}
+.nx-fold li:last-child{padding-bottom:20px}
+.nx-fold .nx-sign{margin-top:2px}
+.nx-fold li.wait,.nx-fold li.plan{color:#ffffffd0}
+
+.nx-foot{margin-top:26px;font-size:15px;color:#ffffffd0;display:grid;gap:6px;text-wrap:pretty}
+.nx-foot a{color:#fff;text-underline-offset:3px}
+.nx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@container(min-width:620px){
+.nx-rel{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-rows:auto 1fr;margin-top:30px}
+.nx-head{grid-column:1}.nx-art{grid-column:1;grid-row:2;align-self:start;width:min(100%,480px);margin:22px 0 0}
+.nx-parts{grid-column:2;grid-row:1/3;align-self:start}
+.nx .nx-h1{font-size:clamp(100px,17cqi,176px)}
+.nx .nx-name{font-size:clamp(28px,4.4cqi,44px)}
+}
+@media(prefers-reduced-motion:reduce){.nx *{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){.nx-js .nx-rel.in .nx-head,.nx-js .nx-rel.in .nx-parts{animation:come .6s cubic-bezier(.2,.8,.2,1) backwards}.nx-js .nx-rel.in .nx-parts{animation-delay:.08s}@keyframes come{from{opacity:0;transform:translateY(10px)}}}
