@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; connect-src https://cloudflareinsights.com; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Privacy: Prism Apps and this website</title>
 <meta name="description" content="What Prism Music and Prism Home connect to, what stays on your phone, and what this website knows about you.">
 <meta name="theme-color" content="#07070b">
@@ -65,8 +65,8 @@
     <p>If Prism Music is installed too, the two talk to each other on the phone. Prism Home gets the song, the cover and what you search for in your music. It never hands over your apps, calendar, contacts or pictures.</p>
     <p>When you tap “search the web” or a link, your browser opens and takes it from there.</p></section>
   <section id="website" aria-labelledby="p3"><h2 id="p3">What this website knows</h2>
-    <p>It sets no cookies, counts no visitors, and loads nothing from other companies: the fonts, pictures and code all come from here. The demos run in your browser and send nothing.</p>
-    <p>The site is kept on GitHub Pages, so GitHub sees the address your visit comes from, as any web host does. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> says what it does with that.</p></section>
+    <p>It sets no cookies. A small counter from Cloudflare tells me how many people visit, which pages they open, and which country and website they come from, but not who they are. Everything else comes from here: the fonts, pictures and code. The demos run in your browser and send nothing.</p>
+    <p>The site is kept on GitHub Pages, so GitHub sees the address your visit comes from, as any web host does. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> says what it does with that. Cloudflare sees that address too when the counter loads, and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> covers it.</p></section>
 </div>
 
 </main>
@@ -79,5 +79,6 @@
   </div>
   <p class="legal">Prism Music is an independent, unofficial app. It is not affiliated with, endorsed by, or connected to Google, YouTube or YouTube Music. Other names belong to their owners. © 2026 Yigder</p>
 </div></footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f4c184159db24da1b768feaf82d967fd"}'></script>
 </body>
 </html>

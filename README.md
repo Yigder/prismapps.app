@@ -6,7 +6,7 @@
 <a href="https://prismapps.app/home/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/look/btn-home-dark.png"><img src=".github/look/btn-home-light.png" height="44" alt="Look inside Prism Home"></picture></a>
 </p>
 
-The website of Prism Apps: free, open-source Android apps with no ads and no tracking. This repository holds the finished pages. The site uses no cookies, counts no visitors and loads nothing from other servers. The phones on it are drawn in the page itself, so you can press their buttons. The songs and people on it are made up.
+The website of Prism Apps: free, open-source Android apps with no ads and no tracking. This repository holds the finished pages. The site uses no cookies. The only thing it loads from another server is a small visitor counter from Cloudflare, which doesn’t know who anyone is. The phones on it are drawn in the page itself, so you can press their buttons. The songs and people on it are made up.
 
 Found a mistake on the site? Open an issue here. Problems with Prism Music go to [its own page](https://github.com/Yigder/Prism/issues).
 
