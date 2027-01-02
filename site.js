@@ -37,6 +37,13 @@
   }
   for (const a of $$('#menu a')) a.addEventListener('click', () => $('#menu').hidePopover?.());
 
+  // On a narrow screen the row under the top bar scrolls: bring the page you are on into view.
+  const here = $('.local a[aria-current]');
+  if (here) {
+    const row = here.closest('.wrap'), a = here.getBoundingClientRect(), r = row.getBoundingClientRect();
+    row.scrollLeft += a.left - r.left - (r.width - a.width) / 2;
+  }
+
   // The bar turns light while it is over the light part of the page.
   const paper = $('.paper'), bar = $('.top');
   let barWatch;
@@ -208,7 +215,7 @@
   const show = () => mini.classList.toggle('away', before || after);
   // The margins reach far past the page, so a jump over a whole part counts too.
   new IntersectionObserver(e => { before = e[e.length - 1].isIntersecting; show(); }, { rootMargin: '0px 0px 99999px 0px' }).observe(phone);
-  new IntersectionObserver(e => { after = e[e.length - 1].isIntersecting; show(); }, { rootMargin: '99999px 0px 0px 0px' }).observe($('.set'));
+  new IntersectionObserver(e => { after = e[e.length - 1].isIntersecting; show(); }, { rootMargin: '99999px 0px 0px 0px' }).observe($(matchMedia('(max-width: 640px)').matches ? '#get' : '.set')); // on a phone it carries the Get button
 
   // Records, reels and the drifting cover stand still while nobody can see them.
   const fan = $('.fan');

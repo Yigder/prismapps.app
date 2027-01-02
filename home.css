@@ -99,6 +99,7 @@
 .who b { position: absolute; right: -.04em; top: .02em; font: 700 25em/1.26 var(--app); color: #fff; opacity: .84; translate: 0 .05em; scale: .96; transform-origin: 80% 80%; transition: translate .7s cubic-bezier(.2, .8, .2, 1), scale .7s cubic-bezier(.2, .8, .2, 1); }
 [data-now=ana].hs .who { opacity: 1; }
 [data-now=ana].hs .who b { translate: 0; scale: 1; }
+.foot .who { position: static; overflow: visible; opacity: 1; background: none; -webkit-mask-image: none; mask-image: none; } /* the drawn ".who" above also caught the footer's logo block: unseen, it lay over every footer link */
 .htop { position: absolute; z-index: 1; left: var(--p); right: var(--p); top: 3em; text-align: var(--al); display: grid; justify-items: var(--ji); color: var(--ct); transition: color .5s; }
 .date { font-size: .76em; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 .row-c { display: flex; align-items: baseline; gap: .8em; }
@@ -272,6 +273,7 @@
 .across button:active { transform: scale(.96); }
 .across .i { width: 2.9rem; height: 2.9rem; }
 .seam-note { text-align: center; margin-top: 1.3rem; }
+@media (max-width: 640px) { .open-line { padding-block: 1rem 1.2rem; } .d-music.door { padding-top: 1.25rem; } }
 .flyer { position: absolute; z-index: 2; pointer-events: none; overflow: hidden; }
 .flyer img { width: 100%; height: 100%; object-fit: cover; }
 .better { padding: var(--gap) 0; }
